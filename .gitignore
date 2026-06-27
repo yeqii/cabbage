@@ -1,0 +1,26 @@
+# Build output
+**/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+**/logs/
+*.log
+
+# Environment
+.env
+application-local.yml
+
+# Maven
+.mvn/wrapper/
+mvnw
+mvnw.cmd
