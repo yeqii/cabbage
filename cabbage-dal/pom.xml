@@ -34,6 +34,18 @@
             <artifactId>swagger-annotations-jakarta</artifactId>
             <version>2.2.28</version>
         </dependency>
+        <!-- MyBatis-Plus 代码生成器 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-generator</artifactId>
+            <version>${mybatis-plus.version}</version>
+        </dependency>
+        <!-- Velocity 模板引擎（代码生成器使用） -->
+        <dependency>
+            <groupId>org.apache.velocity</groupId>
+            <artifactId>velocity-engine-core</artifactId>
+            <version>2.4</version>
+        </dependency>
     </dependencies>
 
 </project>

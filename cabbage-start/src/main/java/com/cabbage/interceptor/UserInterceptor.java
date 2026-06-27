@@ -2,7 +2,7 @@ package com.cabbage.interceptor;
 
 import com.cabbage.dal.entity.User;
 import com.cabbage.dal.mapper.UserMapper;
-import com.cabbage.service.LoginException;
+import com.cabbage.service.exception.LoginException;
 import com.cabbage.service.context.UserContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

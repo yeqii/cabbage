@@ -1,4 +1,4 @@
-package com.cabbage.service;
+package com.cabbage.service.exception;
 
 public class LoginException extends RuntimeException{
 
