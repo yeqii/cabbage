@@ -8,10 +8,11 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-@Tag(name = "用户管理", description = "用户的增删改查操作")
+import java.util.List;
+
+@Tag(name = "用户管理", description = "用户的增删改查及批量操作")
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
@@ -36,7 +37,11 @@ public class UserController {
     public Result<User> getById(
             @Parameter(description = "用户ID", required = true)
             @PathVariable Long id) {
-        return userService.getById(id);
+        User user = userService.getById(id);
+        if (user == null) {
+            return Result.error(ResultCode.NOT_FOUND);
+        }
+        return Result.success(user);
     }
 
     @Operation(summary = "创建用户")
@@ -44,7 +49,6 @@ public class UserController {
     public Result<User> create(@Valid @RequestBody Request<User> request) {
         return userService.create(request);
     }
-
 
     @Operation(summary = "更新用户")
     @PostMapping("/update")
@@ -61,5 +65,25 @@ public class UserController {
             @Parameter(description = "用户ID", required = true)
             @PathVariable Long id) {
         return userService.delete(id);
+    }
+
+    // ==================== 批量操作 ====================
+
+    @Operation(summary = "批量创建用户")
+    @PostMapping("/batchCreate")
+    public Result<List<User>> batchCreate(@RequestBody List<User> users) {
+        return userService.batchCreate(users);
+    }
+
+    @Operation(summary = "批量更新用户")
+    @PostMapping("/batchUpdate")
+    public Result<Void> batchUpdate(@RequestBody List<User> users) {
+        return userService.batchUpdate(users);
+    }
+
+    @Operation(summary = "批量删除用户")
+    @DeleteMapping("/batchDelete")
+    public Result<Void> batchDelete(@RequestBody List<Long> ids) {
+        return userService.batchDelete(ids);
     }
 }

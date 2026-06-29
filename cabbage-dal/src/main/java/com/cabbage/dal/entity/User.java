@@ -38,6 +38,9 @@ public class User {
     @Schema(description = "角色：1-管理员 2-普通用户", example = "1")
     private Integer role;
 
+    @Schema(description = "所属部门ID", example = "1")
+    private Long deptId;
+
     @TableField(fill = FieldFill.INSERT)
     @Schema(description = "创建时间", accessMode = Schema.AccessMode.READ_ONLY)
     private LocalDateTime createdAt;

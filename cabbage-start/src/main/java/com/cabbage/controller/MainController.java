@@ -12,7 +12,7 @@ import java.util.Map;
 
 @Tag(name = "系统信息", description = "系统健康检查与基础信息")
 @RestController
-@RequestMapping("/api")
+@RequestMapping
 public class MainController {
 
     @Operation(summary = "健康检查")

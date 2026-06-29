@@ -1,6 +1,6 @@
 # Cabbage
 
-基于 Spring Boot 4.x 的多模块后端服务项目，提供用户管理 CRUD 接口，集成 MyBatis-Plus、Swagger 文档、AOP 日志、事务管理等常用能力。
+基于 Spring Boot 4.x 的多模块后端服务项目，提供用户管理、部门管理等 CRUD 接口，集成 MyBatis-Plus、Swagger 文档、AOP 日志、事务管理等常用能力。
 
 ## 技术栈
 
@@ -22,79 +22,28 @@ cabbage/
 ├── pom.xml                          # 父 POM（版本管理）
 ├── cabbage-start/                   # 启动模块
 │   ├── CabbageApplication.java      # 入口类
-│   ├── controller/                  # REST 控制器
+│   ├── controller/                  # REST 控制器（UserController、DepartmentController）
 │   ├── interceptor/                 # 请求拦截器（UserInterceptor）
 │   └── config/                      # 配置（Swagger、异常处理、WebMvc）
 ├── cabbage-service/                 # 业务逻辑模块
-│   ├── UserService.java             # 服务接口
+│   ├── UserService.java             # 用户服务接口
+│   ├── DepartmentService.java       # 部门服务接口
 │   ├── impl/                        # 服务实现
 │   ├── annotation/                  # 自定义注解（@TimeLog）
 │   ├── aspect/                      # AOP 切面（TimeLogAspect）
 │   ├── context/                     # 线程上下文（UserContext / ThreadLocal）
 │   └── request/                     # 请求响应封装（Request、Result、PageDTO、PageResult、ResultCode）
 ├── cabbage-dal/                     # 数据访问模块
-│   ├── entity/                      # 实体类（User）
-│   ├── mapper/                      # MyBatis-Plus Mapper（UserMapper）
+│   ├── entity/                      # 实体类（User、Department）
+│   ├── mapper/                      # MyBatis-Plus Mapper（UserMapper、DepartmentMapper）
+│   ├── generator/                   # MyBatis-Plus 代码生成器（CodeGenerator）
 │   └── config/                      # MyBatis-Plus 配置（分页插件、自动填充、事务）
 ├── doc/                             # 数据库脚本
-│   ├── schema.sql                   # 建表语句
+│   ├── schema.sql                   # 建表语句（user、department）
 │   └── data.sql                     # 测试数据
 ├── Dockerfile                       # Docker 镜像构建
 └── docker-compose.yml               # 一键部署（App + MySQL）
 ```
-
-## API 接口
-
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| POST | /api/user/list | 分页查询用户 |
-| POST | /api/user/query | 条件查询用户 |
-| GET | /api/user/get/{id} | 根据 ID 查询 |
-| POST | /api/user/create | 创建用户 |
-| POST | /api/user/update | 更新用户 |
-| DELETE | /api/user/delete/{id} | 删除用户 |
-
-请求统一使用 `Request<T>` 包装，响应统一使用 `Result<T>` 包装。分页查询使用 `PageDTO` 传参，返回 `PageResult<T>`。
-
-### 请求示例
-
-**分页查询：**
-```json
-POST /api/user/list
-Content-Type: application/json
-X-USER-ID: 1
-
-{
-  "pageNum": 1,
-  "pageSize": 10
-}
-```
-
-**创建用户：**
-```json
-POST /api/user/create
-Content-Type: application/json
-
-{
-  "data": {
-    "username": "新用户",
-    "email": "test@example.com",
-    "age": 25,
-    "role": 2
-  }
-}
-```
-
-**响应格式：**
-```json
-{
-  "code": 0,
-  "message": "操作成功",
-  "data": { ... }
-}
-```
-
-`code=0` 表示成功，其他值参见 `ResultCode` 枚举。
 
 ## 本地开发
 
@@ -179,24 +128,3 @@ docker run -d --name cabbage -p 7001:7001 \
 -e SPRING_DATASOURCE_USERNAME=...
 -e SPRING_DATASOURCE_PASSWORD=...
 ```
-
-## 日志
-
-项目使用 Logback 进行日志管理，配置文件位于 `cabbage-start/src/main/resources/logback-spring.xml`。
-
-| 文件 | 说明 |
-|------|------|
-| logs/cabbage.log | 全量日志（按天滚动，保留 30 天） |
-| logs/cabbage-error.log | 仅 ERROR 级别日志 |
-| logs/cabbage-call.log | @TimeLog 方法调用统计（方法名、耗时、成功/失败） |
-
-## 用户身份传递
-
-请求 Header 中传入 `X-USER-ID`，`UserInterceptor` 会自动查询用户信息并存入 `UserContext`（ThreadLocal），业务代码中直接获取：
-
-```java
-User currentUser = UserContext.get();
-Long userId = UserContext.getUserId();
-```
-
-请求结束后自动清除 ThreadLocal，防止内存泄漏。
