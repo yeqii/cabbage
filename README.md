@@ -11,9 +11,6 @@
 | MyBatis-Plus | 3.5.15 | ORM 框架（mybatis-plus-spring-boot4-starter） |
 | SpringDoc OpenAPI | 2.8.0 | Swagger 3 / OpenAPI 3.1 文档 |
 | MySQL | 8.0 | 关系型数据库 |
-| Lombok | 1.18.x | 简化 POJO 代码 |
-| Commons Lang3 | 3.20.0 | 工具类库 |
-| Logback | 内置 | 日志框架（控制台 + 文件 + 错误 + 调用日志） |
 
 ## 模块结构
 
